@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+  // useState tạo biến 'name' để lưu giá trị nhập vào
+  const [name, setName] = useState("");
+
+  // Hàm xử lý khi form được gửi
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Ngăn reload trang
+    alert("Xin chào, " + name + "!");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <div style={{ textAlign: "center", marginTop: "50px" }}>
+        <h2>🧩 Form đơn giản trong React</h2>
+        <form onSubmit={handleSubmit}>
+          <label>Nhập tên của bạn: </label>
+          <input
+              type="text"
+              value={name}                // React quản lý giá trị này
+              onChange={(e) => setName(e.target.value)}  // Cập nhật khi gõ
+          />
+          <button type="submit" style={{ marginLeft: "10px" }}>
+            Gửi
+          </button>
+        </form>
+      </div>
   );
 }
 
